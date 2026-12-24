@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кадр і ава</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Сайт для замовлення відеоедітів та аватарок. Відвідувач обирає послугу, описує ідею й лишає нік Telegram або телефон. Є мови укр, англ, рос та адмінка замовлень.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* макет: герой-монтажна стрічка, приклади, ціни, замовлення */
+:root{--bg:#12102a;--panel:#1d1a3d;--fg:#f4f2ff;--mute:#aaa5cf;--a:#ff4fa3;--b:#38e1d0;--c:#ffd84a;--line:#35305f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:920px;margin:0 auto;padding-block:20px 40px}
+h1,h2,.logo{font-family:Unbounded,sans-serif;text-wrap:balance}
+h1{font-size:clamp(2rem,8vw,3.6rem);line-height:1.12;margin:40px 0 14px}
+h1 em{font-style:normal;color:var(--a)}
+h2{font-size:1.35rem;margin:56px 0 16px}
+p{margin:0;color:var(--mute);max-width:56ch}
+.logo{font-weight:800}
+.btn{display:inline-block;background:var(--a);color:#190616;border:0;border-radius:8px;padding:13px 22px;font:800 1rem Manrope,sans-serif;text-decoration:none;cursor:pointer;margin-top:18px}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.timeline{position:relative;margin-top:30px;background:var(--panel);border-radius:10px;padding:12px;overflow:hidden;display:grid;gap:6px}
+.track{display:flex;gap:4px;height:30px}
+.track i{border-radius:4px;background:var(--b)}
+.track:nth-child(2) i{background:var(--a)}
+.track:nth-child(3) i{background:var(--c);height:12px}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--fg);left:30%;animation:play 7s linear infinite}
+@keyframes play{from{left:2%}to{left:98%}}
+@media(prefers-reduced-motion:reduce){.head{animation:none}html{scroll-behavior:auto}}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}
+figcaption{font-size:.85rem;color:var(--mute);margin-top:6px}
+.shot{aspect-ratio:9/16;border-radius:10px;display:flex;align-items:center;justify-content:center;font:800 clamp(.8rem,3.5vw,1.5rem) Unbounded,sans-serif;text-align:center;color:#140f2e}
+.ava{aspect-ratio:1;border-radius:50%}
+.s1{background:repeating-linear-gradient(115deg,var(--a) 0 22px,#ff8ac2 22px 44px)}
+.s2{background:radial-gradient(circle at 50% 35%,var(--c) 0 22%,var(--b) 23% 45%,#2b7fd0 46%)}
+.s3{background:conic-gradient(from 45deg,var(--c),var(--a),var(--b),var(--c))}
+.price{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card b{display:block;font:600 1.5rem Unbounded,sans-serif;color:var(--c);margin:6px 0}
+ol{padding-left:20px;margin:0}li{margin-bottom:6px}
+form{display:grid;gap:12px;max-width:520px}
+label{display:grid;gap:4px;font-weight:600}
+input,select,textarea{font:inherit;width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+#out{white-space:pre-wrap;background:var(--panel);border:1px dashed var(--b);border-radius:10px;padding:14px;margin-top:14px;user-select:all;overflow-wrap:anywhere}
+#status{margin-top:16px;color:var(--fg)}
+#adm{margin-top:10px;background:none;border:1px solid var(--line);border-radius:8px;color:var(--mute);padding:8px 14px;font:inherit;cursor:pointer}
+#f{margin-top:16px}
+textarea,select{font:inherit;width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+#mine{margin-top:12px}
+.card .btn{margin-right:6px}
+footer a{color:var(--fg)}
+#install{margin-top:40px}
+#install summary{cursor:pointer;font-weight:600}
+#install h3{font-size:1rem;margin:14px 0 6px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:.85rem}
+#settings{float:right}
+#settings summary{cursor:pointer;color:var(--mute)}
+#settings label{margin-top:8px;min-width:150px}
+#adm{display:inline-block}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<main>
+<details id="settings"><summary>⚙️ <span data-t="settings"></span></summary><label><span data-t="language"></span><select id="lang"><option value="uk">Українська</option><option value="en">English</option><option value="ru">Русский</option></select></label></details>
+<div class="logo" data-t="logo"></div>
+<h1><span data-t="h1a"></span> <em data-t="h1b"></em></h1>
+<p data-t="intro"></p>
+<h2 id="order" data-t="order"></h2>
+<div class="price">
+<div class="card"><span data-t="ava"></span><b data-price="30"></b><p><span data-t="by"></span> TikTok @sanya_sharm_official</p><button class="btn" data-o="ava" data-t="bAva"></button></div>
+<div class="card"><span data-t="edit"></span><b data-price="40"></b><p><span data-t="by"></span> Telegram @fenchik_edits</p><button class="btn" data-o="edit" data-t="bEdit"></button></div>
+<div class="card"><span data-t="both"></span><b data-price="50"></b><p><span data-t="by"></span> TikTok @sanya_sharm_official + Telegram @fenchik_edits</p><button class="btn" data-o="both" data-t="bBoth"></button></div>
+</div>
+<form id="f">
+<label><span data-t="what"></span><select id="what"><option value="ava" data-t="ava"></option><option value="edit" data-t="edit"></option><option value="both" data-t="both"></option></select></label>
+<label><span data-t="idea"></span><textarea id="idea" rows="4" required maxlength="800" data-ph="ideaPh"></textarea></label>
+<label><span data-t="nick"></span><input id="nick" maxlength="60" autocomplete="nickname" placeholder="@nickname"></label>
+<label><span data-t="phone"></span><input id="phone" type="tel" maxlength="20" pattern="\+?[0-9 ()\-]{9,20}" autocomplete="tel" placeholder="+380"></label>
+<button class="btn" type="submit" data-t="send"></button>
+</form>
+<p id="status" role="status"></p>
+<div id="mine" class="price" aria-live="polite"></div>
+<div id="out" hidden></div>
+<footer><span data-t="footer"></span> <a href="https://t.me/fenchik_edits" target="_blank" rel="noopener">Telegram @fenchik_edits</a> (<span data-t="edit"></span>), <a href="https://www.tiktok.com/@sanya_sharm_official" target="_blank" rel="noopener">TikTok @sanya_sharm_official</a> (<span data-t="ava"></span>)<br><button id="adm" type="button" data-t="admin" hidden></button></footer>
+<section id="panel" hidden>
+<h2 data-t="orders"></h2>
+<form id="code"><label><span data-t="code"></span><input id="pin" type="password" inputmode="numeric" autocomplete="off"></label><button class="btn" data-t="enter"></button></form>
+<p id="note" role="status"></p>
+<div id="list" class="price"></div>
+</section>
+</main>
+<script>
+const L={
+uk:{home:'Додати сайт на екран телефону',i1:'Відкрий сайт у Safari.',i2:'Натисни «Поділитися» (квадрат зі стрілкою).',i3:'Обери «На Початковий екран» і натисни «Додати».',n1:'Відкрий сайт у Chrome.',n2:'Натисни ⋮ угорі праворуч.',n3:'Обери «Додати на головний екран» і підтвердь.',by:'Робить',title:'Кадр і ава',logo:'КАДР І АВА',settings:'Налаштування',language:'Мова',h1a:'Едіти й ави, які',h1b:'помітно',intro:'Монтую короткі відео під біт і малюю аватарки під твій стиль. Ти надсилаєш ідею, я роблю.',order:'Замовити',cur:'грн',ava:'Ава',edit:'Едіт до 30 с',both:'Ава + едіт',bAva:'Замовити аву',bEdit:'Замовити едіт',bBoth:'Замовити разом',what:'Що хочу замовити',idea:'Опиши, що саме хочеш',ideaPh:'Стиль, кольори, музика, приклади',nick:'Нік у Telegram',phone:'Номер телефону (можна не писати, якщо є нік)',send:'Надіслати замовлення',footer:'Для замовлень:',admin:'Адмін',orders:'Замовлення клієнтів',code:'Код',enter:'Увійти',need:'Напиши нік у Telegram або номер телефону.',badNick:'Перевір нік: латинські літери, цифри та _.',sent:'Замовлення прийнято.',fail:'Скопіюй текст нижче й надішли в {who}.',oOrder:'Замовлення',oIdea:'Опис',oNick:'Нік',oTel:'Телефон',sDone:'твоє замовлення зроблено ✅',sOk:'прийнято, в роботі',sWait:'чекає підтвердження',wrong:'Неправильний код.',loading:'Завантаження…',ownerOnly:'Замовлення видно лише власнику й редакторам сайту.',total:'Усього: ',empty:'Замовлень ще немає.',loadErr:'Не вдалося завантажити замовлення.',markErr:'Не вдалося оновити замовлення.',accept:'Прийняти й написати в TG',accepted:'Прийнято · написати ще',done:'Замовлення зроблено',isDone:'Зроблено ✅ · написати ще',mAccept:'Привіт! Прийняв твоє замовлення',mDone:'Привіт! Твоє замовлення зроблено ✅'},
+en:{home:'Add the site to your home screen',i1:'Open the site in Safari.',i2:'Tap Share (a square with an arrow).',i3:'Choose “Add to Home Screen” and tap Add.',n1:'Open the site in Chrome.',n2:'Tap ⋮ at the top right.',n3:'Choose “Add to Home screen” and confirm.',by:'Made by',title:'Frame & Avatar',logo:'FRAME & AVATAR',settings:'Settings',language:'Language',h1a:'Edits and avatars that get',h1b:'noticed',intro:'I cut short videos to the beat and draw avatars in your style. You send the idea, I make it.',order:'Order',cur:'UAH',ava:'Avatar',edit:'Edit up to 30 s',both:'Avatar + edit',bAva:'Order avatar',bEdit:'Order edit',bBoth:'Order both',what:'What I want to order',idea:'Describe what you want',ideaPh:'Style, colors, music, examples',nick:'Telegram username',phone:'Phone number (optional if you gave a username)',send:'Send order',footer:'Order contacts:',admin:'Admin',orders:'Customer orders',code:'Code',enter:'Log in',need:'Enter a Telegram username or a phone number.',badNick:'Check the username: Latin letters, digits and _.',sent:'Order received.',fail:'Copy the text below and send it to {who}.',oOrder:'Order',oIdea:'Description',oNick:'Username',oTel:'Phone',sDone:'your order is done ✅',sOk:'accepted, in progress',sWait:'waiting for confirmation',wrong:'Wrong code.',loading:'Loading…',ownerOnly:'Orders are visible only to the site owner and editors.',total:'Total: ',empty:'No orders yet.',loadErr:'Could not load orders.',markErr:'Could not update the order.',accept:'Accept and message on TG',accepted:'Accepted · message again',done:'Order is done',isDone:'Done ✅ · message again',mAccept:'Hi! I accepted your order',mDone:'Hi! Your order is done ✅'},
+ru:{home:'Добавить сайт на экран телефона',i1:'Открой сайт в Safari.',i2:'Нажми «Поделиться» (квадрат со стрелкой).',i3:'Выбери «На экран „Домой“» и нажми «Добавить».',n1:'Открой сайт в Chrome.',n2:'Нажми ⋮ вверху справа.',n3:'Выбери «Добавить на главный экран» и подтверди.',by:'Делает',title:'Кадр и ава',logo:'КАДР И АВА',settings:'Настройки',language:'Язык',h1a:'Эдиты и авы, которые',h1b:'заметно',intro:'Монтирую короткие видео под бит и рисую аватарки в твоём стиле. Ты присылаешь идею, я делаю.',order:'Заказать',cur:'грн',ava:'Ава',edit:'Эдит до 30 с',both:'Ава + эдит',bAva:'Заказать аву',bEdit:'Заказать эдит',bBoth:'Заказать вместе',what:'Что хочу заказать',idea:'Опиши, что именно хочешь',ideaPh:'Стиль, цвета, музыка, примеры',nick:'Ник в Telegram',phone:'Номер телефона (можно не писать, если есть ник)',send:'Отправить заказ',footer:'Для заказов:',admin:'Админ',orders:'Заказы клиентов',code:'Код',enter:'Войти',need:'Напиши ник в Telegram или номер телефона.',badNick:'Проверь ник: латинские буквы, цифры и _.',sent:'Заказ принят.',fail:'Скопируй текст ниже и отправь в {who}.',oOrder:'Заказ',oIdea:'Описание',oNick:'Ник',oTel:'Телефон',sDone:'твой заказ готов ✅',sOk:'принят, в работе',sWait:'ждёт подтверждения',wrong:'Неправильный код.',loading:'Загрузка…',ownerOnly:'Заказы видны только владельцу и редакторам сайта.',total:'Всего: ',empty:'Заказов ещё нет.',loadErr:'Не удалось загрузить заказы.',markErr:'Не удалось обновить заказ.',accept:'Принять и написать в TG',accepted:'Принят · написать ещё',done:'Заказ готов',isDone:'Готов ✅ · написать ещё',mAccept:'Привет! Принял твой заказ',mDone:'Привет! Твой заказ готов ✅'}
+};
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+const WHO={ava:'TikTok @sanya_sharm_official',edit:'Telegram @fenchik_edits',both:'TikTok @sanya_sharm_official + Telegram @fenchik_edits'};
+let lastItem='ava',lang='uk',showMine=()=>{},showAdmin=()=>{},statusKey='',noteKey='';
+try{const v=localStorage.getItem('lang');if(L[v])lang=v}catch(_){}
+const T=k=>L[lang][k];
+const say=k=>{statusKey=k;$('status').textContent=k?T(k).replace('{who}',WHO[lastItem]):''};
+const note=k=>{noteKey=k;$('note').textContent=k?T(k):''};
+function apply(){
+  document.documentElement.lang=lang;document.title=T('title');$('lang').value=lang;
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=T(n.dataset.t));
+  document.querySelectorAll('[data-ph]').forEach(n=>n.placeholder=T(n.dataset.ph));
+  document.querySelectorAll('[data-price]').forEach(n=>n.textContent=n.dataset.price+' '+T('cur'));
+  say(statusKey);note(noteKey);showMine();showAdmin();
+}
+$('lang').addEventListener('change',()=>{lang=$('lang').value;try{localStorage.setItem('lang',lang)}catch(_){}apply()});
+const item=o=>T(o.item)||o.item;
+const gone=o=>o.doneAt&&Date.now()-o.doneAt>=30000;
+function later(list,fn){const w=list.filter(o=>o.doneAt&&!gone(o)).map(o=>o.doneAt+30000-Date.now());return w.length?setTimeout(fn,Math.min(...w)+50):0}
+const ready=(async()=>{try{const db=await window.claude?.use('db'),user=await window.claude?.use('user');return db&&user?{db,id:await user.id(),owner:await user.canEdit()}:null}catch(_){return null}})();
+document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{
+  $('what').value=b.dataset.o;$('out').hidden=true;say('');$('idea').focus();
+}));
+ready.then(c=>{
+  if(!c)return;
+  let t,all=[];
+  showMine=()=>{clearTimeout(t);
+    const list=all.filter(o=>!gone(o));t=later(list,showMine);
+    $('mine').replaceChildren(...list.slice(-3).reverse().map(o=>el('div','card',`${item(o)}: ${T(o.done?'sDone':o.ok?'sOk':'sWait')}`)));
+  };
+  c.db.doc('orders/'+c.id).onSnapshot(snap=>{all=snap.exists?snap.data().list||[]:[];showMine()},()=>{});
+});
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const o={item:$('what').value,idea:$('idea').value.trim(),nick:$('nick').value.trim().replace(/^(https?:\/\/)?t\.me\//,'').replace(/^@/,''),phone:$('phone').value.trim(),lang,at:Date.now()};
+  $('out').hidden=true;lastItem=o.item;
+  if(!o.nick&&!o.phone){say('need');$('nick').focus();return}
+  if(o.nick&&!/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(o.nick)){say('badNick');$('nick').focus();return}
+  const btn=e.submitter;btn.disabled=true;
+  try{
+    const c=await ready;if(!c)throw 0;
+    const ref=c.db.doc('orders/'+c.id),snap=await ref.get();
+    const old=snap.exists?snap.data().list||[]:[];
+    await ref.set({list:[...old,o].slice(-30)});
+    say('sent');$('f').reset();
+  }catch(_){
+    $('out').textContent=[`${T('oOrder')}: ${item(o)}`,`${T('oIdea')}: ${o.idea}`,o.nick&&`${T('oNick')}: @${o.nick}`,o.phone&&`${T('oTel')}: ${o.phone}`].filter(Boolean).join('\n');
+    $('out').hidden=false;say('fail');
+  }
+  btn.disabled=false;
+});
+$('adm').addEventListener('click',()=>{$('panel').hidden=!$('panel').hidden;if(!$('panel').hidden)$('pin').focus()});
+async function purge(db,id){
+  try{const ref=db.doc('orders/'+id),snap=await ref.get(),list=snap.data().list||[];
+    if(list.some(gone))await ref.set({list:list.filter(o=>!gone(o))});
+  }catch(_){}
+}
+async function accept(db,o,key){
+  try{const ref=db.doc('orders/'+o.doc),snap=await ref.get();
+    await ref.set({list:(snap.data().list||[]).filter(x=>!gone(x)).map(x=>x.at===o.at?{...x,[key]:true,...(key==='done'?{doneAt:x.doneAt||Date.now()}:{})}:x)});
+  }catch(_){note('markErr')}
+}
+let stop;
+$('code').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if($('pin').value!=='2552'){note('wrong');return}
+  $('code').hidden=true;note('loading');
+  const c=await ready;
+  if(!c||!c.owner){note('ownerOnly');return}
+  stop?.();
+  let t,docs=null;
+  showAdmin=()=>{if(!docs)return;clearTimeout(t);
+    const every=docs.flatMap(d=>(d.data().list||[]).map(o=>({...o,doc:d.id}))).sort((a,b)=>b.at-a.at);
+    const all=every.filter(o=>!gone(o));t=later(all,showAdmin);
+    for(const id of new Set(every.filter(gone).map(o=>o.doc)))purge(c.db,id);
+    noteKey='';$('note').textContent=all.length?T('total')+all.length:T('empty');
+    $('list').replaceChildren(...all.map(o=>{
+      const nick=String(o.nick||'').replace(/^@/,'');
+      let tel=String(o.phone||'').replace(/\D/g,'');if(tel.length===10&&tel[0]==='0')tel='38'+tel;
+      const d=el('div','card',[item(o),WHO[o.item],nick&&`${T('oNick')}: ${nick}`,o.phone&&`${T('oTel')}: ${o.phone}`,`${T('oIdea')}: ${o.idea||'—'}`,new Date(o.at).toLocaleString(lang)].filter(Boolean).join(' · '));
+      d.style.overflowWrap='anywhere';d.append(el('br'));
+      const M=L[o.lang]||L.uk;
+      const link=(key,label,msg)=>{
+        const a=el('a','btn',label);a.target='_blank';a.rel='noopener';
+        a.href=(/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(nick)?'https://t.me/'+nick:'https://t.me/+'+tel)+'?text='+encodeURIComponent(msg);
+        a.addEventListener('click',()=>{navigator.clipboard?.writeText(msg).catch(()=>{});accept(c.db,o,key)});
+        d.append(a,' ');
+      };
+      link('ok',T(o.ok?'accepted':'accept'),`${M.mAccept}: ${M[o.item]||o.item}`);
+      link('done',T(o.done?'isDone':'done'),`${M.mDone} (${M[o.item]||o.item})`);
+      return d}));
+  };
+  stop=c.db.collection('orders').onSnapshot(q=>{docs=q.docs;showAdmin()},()=>note('loadErr'));
+});
+apply();
+</script>
+</body>
+</html>
